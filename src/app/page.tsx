@@ -1,14 +1,20 @@
-import React from "react";
+import { About } from "@/components/sections/about";
+import { Contact } from "@/components/sections/contact";
+import { Experience } from "@/components/sections/experience";
+import { Hero } from "@/components/sections/hero";
+import { Stack } from "@/components/sections/stack";
+import { Work } from "@/components/sections/work";
 
-const Home = (): React.JSX.Element => {
+/** Home route ("/"): the one-page portfolio. */
+export default function HomePage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen py-2">
-      <h1 className="text-4xl font-bold">Welcome to the Home Page</h1>
-      <p className="mt-4 text-lg text-gray-600">
-        This is a sample Next.js application.
-      </p>
-    </div>
+    <>
+      <Hero />
+      <About />
+      <Work />
+      <Experience />
+      <Stack />
+      <Contact />
+    </>
   );
-};
-
-export default Home;
+}

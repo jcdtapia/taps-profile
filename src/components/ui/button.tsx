@@ -2,12 +2,14 @@ import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
-const buttonVariants = cva(
+const buttonVariantsBase = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-xs/relaxed font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        // Faint edge in light mode so pale lime does not blend into the page
+        default:
+          "border-black/10 bg-primary text-primary-foreground hover:bg-primary/80 dark:border-transparent",
         outline:
           "border-border hover:bg-input/50 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-input/30",
         secondary:
@@ -28,6 +30,9 @@ const buttonVariants = cva(
         "icon-xs": "size-5 rounded-sm [&_svg:not([class*='size-'])]:size-2.5",
         "icon-sm": "size-6 [&_svg:not([class*='size-'])]:size-3",
         "icon-lg": "size-8 [&_svg:not([class*='size-'])]:size-4",
+        // Larger CTA sizes for the portfolio (base-mira defaults are compact)
+        xl: "h-11 gap-2 rounded-lg px-5 text-sm has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg:not([class*='size-'])]:size-4",
+        "icon-xl": "size-10 rounded-full [&_svg:not([class*='size-'])]:size-4",
       },
     },
     defaultVariants: {
@@ -36,6 +41,14 @@ const buttonVariants = cva(
     },
   },
 );
+
+/**
+ * cva only concatenates classes; wrapping it in `cn` (tailwind-merge) lets
+ * size/className overrides win when buttonVariants is used on <Link>/<a>.
+ */
+const buttonVariants = (
+  ...args: Parameters<typeof buttonVariantsBase>
+): string => cn(buttonVariantsBase(...args));
 
 function Button({
   className,
