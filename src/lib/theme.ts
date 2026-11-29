@@ -5,4 +5,14 @@ export const THEME_STORAGE_KEY = "theme";
  * Inline script that runs before first paint so the saved (or system) theme
  * is applied with no flash. Used by app/layout.tsx and app/global-error.tsx.
  */
-export const themeScript = `(function(){try{var t=localStorage.getItem("${THEME_STORAGE_KEY}");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}})();`;
+export const themeScript = `
+  (() => {
+    try {
+      var stored = localStorage.getItem("${THEME_STORAGE_KEY}}");
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var theme = stored === "light" || stored === "dark" ? stored : (prefersDark ? "dark" : "light");
+      document.documentElement.classList.toggle("dark", theme === "dark");
+      document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  })();
+`;

@@ -5,7 +5,26 @@ interface ISecurityHeaders {
   value: string;
 }
 
+const isDev = process.env.NODE_ENV === "development";
+
+const cspDirectives = [
+  "default-src 'self'",
+  isDev
+    ? "script-src 'self' 'unsafe-eval' 'unsafe-inline'"
+    : "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+  "upgrade-insecure-requests",
+];
+
 const securityHeaders: ISecurityHeaders[] = [
+  { key: "Content-Security-Policy", value: cspDirectives.join("; ") },
   // Prevents your site from being embedded in an iframe (clickjacking)
   { key: "X-Frame-Options", value: "DENY" },
   // Stops browsers from guessing MIME types
@@ -25,7 +44,6 @@ const securityHeaders: ISecurityHeaders[] = [
 ];
 
 const nextConfig: NextConfig = {
-  /* config options here */
   /* config options here */
   headers: async () => {
     return [
