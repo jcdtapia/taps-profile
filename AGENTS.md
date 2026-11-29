@@ -1,9 +1,26 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# AGENTS.md
 
-## This is NOT the Next.js you know
+## Overview
+Personal frontend developer portfolio built with Next.js (App Router), TypeScript, Tailwind CSS, and Framer Motion.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Commands
+- `npm run dev` — Start local dev server
+- `npm run lint` — Run ESLint
+- `npm run typecheck` — Run `tsc --noEmit`
+- `npm run build` — Production build check (run before finishing major UI changes)
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Architecture
+- `src/app/` — Next.js routes and layouts
+- `src/components/ui/` — Reusable, stateless UI primitives
+- `src/components/sections/` — Page-level portfolio sections (Hero, Projects, Experience)
+- `src/data/` — Typed TypeScript objects holding portfolio content
 
-<!-- END:nextjs-agent-rules -->
+## Coding & UI Rules
+- Use TypeScript strict mode; avoid `any`.
+- Prefer Server Components by default; add `'use client'` only when hooks or browser APIs are required.
+- Maintain WCAG AA contrast and ensure all interactive elements support keyboard navigation and `prefers-reduced-motion`.
+- Keep portfolio copy and project data inside `src/data/` rather than hardcoding text inside JSX components.
+
+## Guardrails
+- Do not modify `next.config.ts` or deployment workflows unless explicitly requested.
+- Do not add new third-party UI libraries without asking first.
