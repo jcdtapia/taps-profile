@@ -2,7 +2,7 @@
 
 A fast, accessible, and responsive web profile showcasing my frontend engineering projects, UI/UX experiments, and career experience.
 
-🔗 **Live Site:** [your-domain.com](https://your-domain.com)
+🔗 **Live Site:** [Taps Profile](https://taps-profile.vercel.app/)
 
 ![Portfolio Preview](./public/portfolio-light.png)
 
