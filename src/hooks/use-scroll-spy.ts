@@ -3,6 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+/**
+ * This hook is used to display the page url while scrolling to that specific page
+ * @param sectionIds provides the list of page IDs
+ */
 export const useScrollSpy = ({ sectionIds }: { sectionIds: string[] }) => {
   const pathname: string = usePathname();
 
