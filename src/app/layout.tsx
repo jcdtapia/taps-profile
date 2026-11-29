@@ -54,6 +54,8 @@ const RootLayout = ({ children }: LayoutProps<'/'>): React.JSX.Element => {
 			<body className='flex min-h-full flex-col'>
 				<a
 					href='#main'
+					target='_blank'
+					rel='noopener noreferrer'
 					className='fixed top-3 left-3 z-60 -translate-y-20 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground focus:translate-y-0'>
 					Skip to content
 				</a>
