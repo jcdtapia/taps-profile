@@ -3,12 +3,24 @@
  * no component changes needed.
  */
 
-export const profile = {
-  name: "Your Name",
+export const profile: {
+  name: string;
+  nickname: string;
+  role: string;
+  location: string;
+  timezone: string;
+  email: string;
+  resumeUrl: string;
+  availability: string;
+  intro: string;
+  copyrightYear: number;
+} = {
+  name: "John Christian Tapia",
+  nickname: "Taps",
   role: "Frontend Developer",
-  location: "Manila, PH",
+  location: "Cavite, PH",
   timezone: "GMT+8",
-  email: "hello@yourdomain.com",
+  email: "johnchristiandtapia@gmail.com",
   resumeUrl: "/resume.pdf",
   availability: "Available for new projects",
   intro:
@@ -30,9 +42,9 @@ export const about = {
     "I care about the boring parts as much as the shiny ones: semantic markup, sensible state, honest loading states, and bundles that respect slow phones.",
   ],
   facts: [
-    { label: "Experience", value: "6+ years" },
+    { label: "Experience", value: "4+ years" },
     { label: "Focus", value: "React, design systems, accessibility" },
-    { label: "Based in", value: "Manila, PH (GMT+8)" },
+    { label: "Based in", value: "Cavite, PH (GMT+8)" },
   ],
 };
 
@@ -114,17 +126,15 @@ export const experience = [
 
 export const skillGroups = [
   { title: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS"] },
-  { title: "Frameworks", items: ["React", "Next.js", "Astro", "Vue"] },
+  { title: "Frameworks", items: ["React", "Next.js"] },
   { title: "Styling", items: ["Tailwind CSS", "CSS Modules", "Framer Motion"] },
-  { title: "Quality", items: ["Vitest", "Playwright", "Testing Library", "axe"] },
-  { title: "Tooling", items: ["Vite", "Turbopack", "Storybook", "Figma"] },
+  { title: "Quality", items: ["Vitest"] },
+  { title: "Tooling", items: ["Vite", "Turbopack", "Figma"] },
 ];
 
 export const exploring = ["WebGPU", "View Transitions API", "React Compiler"];
 
 export const socials = [
-  { label: "GitHub", href: "https://github.com/" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/" },
-  { label: "Dribbble", href: "https://dribbble.com/" },
-  { label: "Read.cv", href: "https://read.cv/" },
+  { label: "GitHub", href: "https://github.com/jcdtapia/taps-profile" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/johnchristiantapia" },
 ];

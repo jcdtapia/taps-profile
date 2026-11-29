@@ -12,14 +12,59 @@ A fast, accessible, and responsive web profile showcasing my frontend engineerin
 - **Styling:** Tailwind CSS / CSS Modules
 - **Deployment:** Vercel
 
-## Engineering Highlights
-- **100/100 Lighthouse Score:** Optimized asset loading, zero layout shift (CLS), and semantic HTML5 landmarks.
-- **Accessible by Default:** Full keyboard navigation, focus-visible states, and `prefers-reduced-motion` support.
-- **Data-Driven Content:** All project cards and timeline entries are decoupled into typed configuration files for effortless updates.
+## Project Structure
+```
+taps-profile
+├─ AGENTS.md
+├─ components.json
+├─ eslint.config.mjs
+├─ next.config.ts
+├─ package-lock.json
+├─ package.json
+├─ public
+│  ├─ portfolio-dark.png
+│  ├─ portfolio-light.png
+│  └─ resume.pdf
+├─ README.md
+├─ src
+│  ├─ app
+│  │  ├─ error.tsx
+│  │  ├─ favicon.ico
+│  │  ├─ global-error.tsx
+│  │  ├─ globals.css
+│  │  ├─ layout.tsx
+│  │  ├─ loading.tsx
+│  │  ├─ not-found.tsx
+│  │  ├─ page.tsx
+│  │  └─ template.tsx
+│  ├─ components
+│  │  ├─ layout
+│  │  │  ├─ site-footer.tsx
+│  │  │  ├─ site-header.tsx
+│  │  │  └─ theme-toggle.tsx
+│  │  ├─ sections
+│  │  │  ├─ about.tsx
+│  │  │  ├─ contact.tsx
+│  │  │  ├─ experience.tsx
+│  │  │  ├─ hero.tsx
+│  │  │  ├─ section.tsx
+│  │  │  ├─ stack.tsx
+│  │  │  └─ work.tsx
+│  │  ├─ shared
+│  │  │  └─ download-button.tsx
+│  │  └─ ui
+│  │     ├─ badge.tsx
+│  │     ├─ button.tsx
+│  │     ├─ card.tsx
+│  │     ├─ separator.tsx
+│  │     ├─ sheet.tsx
+│  │     ├─ skeleton.tsx
+│  │     └─ tooltip.tsx
+│  ├─ data
+│  │  └─ portfolio.ts
+│  └─ lib
+│     ├─ theme.ts
+│     └─ utils.ts
+└─ tsconfig.json
 
-## Getting Started
-
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/yourusername/your-repo.git](https://github.com/yourusername/your-repo.git)
-   cd your-repo
+```
