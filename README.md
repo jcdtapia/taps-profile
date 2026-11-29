@@ -62,6 +62,8 @@ taps-profile
 │  │     └─ tooltip.tsx
 │  ├─ data
 │  │  └─ portfolio.ts
+│  ├─ hooks
+│  │  └─ use-scroll-spy.ts
 │  └─ lib
 │     ├─ theme.ts
 │     └─ utils.ts
