@@ -11,11 +11,18 @@ interface IFile {
 	date: number;
 }
 
+// { filename: string, date: number }
 type IBuildDatedFilename = Omit<IFile, 'url'>;
 
+// { url: string, filename?: string }
 interface IFileDownloadButton
 	extends Omit<IFile, 'filename' | 'date'>, Partial<Pick<IFile, 'filename'>> {}
 
+/**
+ * Gets the default file name of the file to be downloaded
+ * @param params - { url: string, filename?: string }
+ * @returns Filename string
+ */
 const getDefaultFileName = (params: IFileDownloadButton): string => {
 	if (params.filename) return params.filename;
 
@@ -29,6 +36,11 @@ const getDefaultFileName = (params: IFileDownloadButton): string => {
 	return extracted ? decodeURIComponent(extracted) : 'download.pdf';
 };
 
+/**
+ * Builds filename with date today included
+ * @param params Data type is { filename: string, date: number }
+ * @returns Filename string
+ */
 const buildDatedFilename = (params: IBuildDatedFilename): string => {
 	const lastDotIndex: number = params.filename.lastIndexOf('.');
 	const stamp: string = formatDate1({ date: params.date });
