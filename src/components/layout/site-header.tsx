@@ -11,6 +11,7 @@ import {
 	SheetTrigger,
 } from '@/components/ui/sheet';
 import { navLinks, profile } from '@/data/portfolio';
+import { useScrollSpy } from '@/hooks/use-scroll-spy';
 import { cn } from '@/lib/utils';
 import { Mail, Menu } from 'lucide-react';
 import Link from 'next/link';
@@ -30,6 +31,9 @@ const SiteHeader = (): React.JSX.Element => {
 			if (window.location.hash) window.history.replaceState(null, '', '/');
 		}
 	};
+
+	const sectionIds: string[] = ['top', ...navLinks.map((navLink) => navLink.id)];
+	useScrollSpy({ sectionIds });
 
 	return (
 		<header className='sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur'>

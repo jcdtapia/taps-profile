@@ -29,11 +29,11 @@ export const profile: {
 };
 
 export const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Work", href: "/#work" },
-  { label: "Experience", href: "/#experience" },
-  { label: "Stack", href: "/#stack" },
-  { label: "Contact", href: "/#contact" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "work", label: "Work", href: "/#work" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "stack", label: "Stack", href: "/#stack" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 export const about = {
