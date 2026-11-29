@@ -19,6 +19,8 @@ const Contact = (): React.JSX.Element => {
 				</p>
 				<a
 					href={`mailto:${profile.email}`}
+					target='_blank'
+					rel='noopener noreferrer'
 					className={cn(
 						buttonVariants({ size: 'xl' }),
 						'mt-8 h-auto min-h-11 max-w-full whitespace-normal break-all',

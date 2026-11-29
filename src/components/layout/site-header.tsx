@@ -113,6 +113,8 @@ const SiteHeader = (): React.JSX.Element => {
 							<div className='mt-auto p-6'>
 								<a
 									href={`mailto:${profile.email}`}
+									target='_blank'
+									rel='noopener noreferrer'
 									className={cn(buttonVariants({ size: 'xl' }), 'w-full')}>
 									<Mail />
 									Email me
